@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclipse Checkers - Premium Edition</title>
+    
+    <!-- SEO and Aesthetics Metadata -->
+    <meta name="description" content="Eclipse Checkers - A gorgeous premium glassmorphic dark-themed layout built with pure HTML and Vanilla CSS. Ready for custom JavaScript logic.">
+    <meta name="keywords" content="checkers game, checkers html css, premium checkers ui, board games layout, glassmorphic chess, game design">
+    <meta name="author" content="Antigravity Pair Programmer">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Optional JavaScript logic loader (manual js can be written in game.js) -->
+    <script src="game.js" defer></script>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="header-bar">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <h1 class="logo-text">Eclipse <span>Checkers</span></h1>
+        </div>
+        <div class="header-controls">
+            <a href="#rules-modal" class="btn-icon" id="infoBtn" title="How to Play / Rules">
+                <!-- Info Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" stroke-linecap="round"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8" stroke-width="2.5" stroke-linecap="round"></line>
+                </svg>
+            </a>
+            <button class="btn-icon" id="soundBtn" title="Toggle Sound">
+                <!-- Sound/Volume Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-width="2" stroke-linejoin="round"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN GAME LAYOUT CANVAS -->
+    <main class="main-game-layout">
+
+        <!-- LEFT SIDEBAR: PLAYER 1 (ELECTRIC CRIMSON) -->
+        <aside class="sidebar-panel">
+            <section class="player-card p1">
+                <div class="turn-badge">Active Turn</div>
+                <div class="player-info-row">
+                    <div class="player-avatar">
+                        <!-- Futuristic Shield/Sword Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div class="player-name-wrapper">
+                        <div class="player-title">Player 1</div>
+                        <h2 class="player-name">Crimson Vortex</h2>
+                    </div>
+                </div>
+
+                <div class="player-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Pieces Left</div>
+                        <div class="stat-value" id="p1-pieces-left">12</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Time Remaining</div>
+                        <div class="stat-value" id="p1-timer">10:00</div>
+                    </div>
+                </div>
+
+                <!-- Captured Sapphire Pieces Pile -->
+                <div class="captured-pieces-panel">
+                    <div class="captured-label">Captured (Sapphire)</div>
+                    <div class="captured-row" id="p1-captured-box">
+                        <!-- Statically styled placeholder pieces (starts empty, but pre-styled for developers) -->
+                        <div class="captured-dot"></div>
+                        <div class="captured-dot"></div>
+                        <!-- If empty: <span class="captured-empty">None captured yet</span> -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- HELP CARD / CONTROL ADVICE -->
+            <section class="game-stats-panel" style="flex-grow: 0;">
+                <div class="section-title">
+                    <span>Developer Note</span>
+                </div>
+                <div style="font-size: 13px; line-height: 1.6; color: var(--text-muted);">
+                    <p style="margin-bottom: 8px;">
+                        This layout is fully optimized for custom JavaScript. Dark cells contain coordinate labels and <code>data-row</code> & <code>data-col</code> attributes.
+                    </p>
+                    <p>
+                        Active selected checkers get the class <code>.selected</code> and display glowing move targets on target cells with class <code>.valid-move</code>.
+                    </p>
+                </div>
+            </section>
+        </aside>
+
+        <!-- CENTER COMPONENT: THE CHECKERBOARD -->
+        <article class="board-wrapper">
+            <div class="board-outer-frame">
+                
+                <!-- TOP COLUMN LABELS A-H -->
+                <div class="edge-coordinate col top" style="left: calc(30px + 0 * var(--board-size) / 8)">A</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 1 * var(--board-size) / 8)">B</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 2 * var(--board-size) / 8)">C</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 3 * var(--board-size) / 8)">D</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 4 * var(--board-size) / 8)">E</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 5 * var(--board-size) / 8)">F</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 6 * var(--board-size) / 8)">G</div>
+                <div class="edge-coordinate col top" style="left: calc(30px + 7 * var(--board-size) / 8)">H</div>
+
+                <!-- BOTTOM COLUMN LABELS A-H -->
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 0 * var(--board-size) / 8)">A</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 1 * var(--board-size) / 8)">B</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 2 * var(--board-size) / 8)">C</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 3 * var(--board-size) / 8)">D</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 4 * var(--board-size) / 8)">E</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 5 * var(--board-size) / 8)">F</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 6 * var(--board-size) / 8)">G</div>
+                <div class="edge-coordinate col bottom" style="left: calc(30px + 7 * var(--board-size) / 8)">H</div>
+
+                <!-- LEFT ROW LABELS 8-1 -->
+                <div class="edge-coordinate row left" style="top: calc(30px + 0 * var(--board-size) / 8)">8</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 1 * var(--board-size) / 8)">7</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 2 * var(--board-size) / 8)">6</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 3 * var(--board-size) / 8)">5</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 4 * var(--board-size) / 8)">4</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 5 * var(--board-size) / 8)">3</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 6 * var(--board-size) / 8)">2</div>
+                <div class="edge-coordinate row left" style="top: calc(30px + 7 * var(--board-size) / 8)">1</div>
+
+                <!-- RIGHT ROW LABELS 8-1 -->
+                <div class="edge-coordinate row right" style="top: calc(30px + 0 * var(--board-size) / 8)">8</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 1 * var(--board-size) / 8)">7</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 2 * var(--board-size) / 8)">6</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 3 * var(--board-size) / 8)">5</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 4 * var(--board-size) / 8)">4</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 5 * var(--board-size) / 8)">3</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 6 * var(--board-size) / 8)">2</div>
+                <div class="edge-coordinate row right" style="top: calc(30px + 7 * var(--board-size) / 8)">1</div>
+
+                <!-- BOARD GRID CELL BLOCK -->
+                <div class="board-grid-container">
+                    <div class="checkerboard" id="checkers-board">
+                        
+                        <!-- ROW 0 (8) -->
+                        <div class="square light" data-row="0" data-col="0"><div class="square-coord">A8</div></div>
+                        <div class="square dark playable" data-row="0" data-col="1">
+                            <div class="square-coord">B8</div>
+                            <div class="piece player-one" data-id="p1-1"></div>
+                        </div>
+                        <div class="square light" data-row="0" data-col="2"><div class="square-coord">C8</div></div>
+                        <div class="square dark playable" data-row="0" data-col="3">
+                            <div class="square-coord">D8</div>
+                            <div class="piece player-one" data-id="p1-2"></div>
+                        </div>
+                        <div class="square light" data-row="0" data-col="4"><div class="square-coord">E8</div></div>
+                        <div class="square dark playable" data-row="0" data-col="5">
+                            <div class="square-coord">F8</div>
+                            <div class="piece player-one" data-id="p1-3"></div>
+                        </div>
+                        <div class="square light" data-row="0" data-col="6"><div class="square-coord">G8</div></div>
+                        <div class="square dark playable" data-row="0" data-col="7">
+                            <div class="square-coord">H8</div>
+                            <div class="piece player-one" data-id="p1-4"></div>
+                        </div>
+
+                        <!-- ROW 1 (7) -->
+                        <div class="square dark playable" data-row="1" data-col="0">
+                            <div class="square-coord">A7</div>
+                            <div class="piece player-one" data-id="p1-5"></div>
+                        </div>
+                        <div class="square light" data-row="1" data-col="1"><div class="square-coord">B7</div></div>
+                        <div class="square dark playable" data-row="1" data-col="2">
+                            <div class="square-coord">C7</div>
+                            <div class="piece player-one" data-id="p1-6"></div>
+                        </div>
+                        <div class="square light" data-row="1" data-col="3"><div class="square-coord">D7</div></div>
+                        <div class="square dark playable" data-row="1" data-col="4">
+                            <div class="square-coord">E7</div>
+                            <div class="piece player-one" data-id="p1-7"></div>
+                        </div>
+                        <div class="square light" data-row="1" data-col="5"><div class="square-coord">F7</div></div>
+                        <div class="square dark playable" data-row="1" data-col="6">
+                            <div class="square-coord">G7</div>
+                            <div class="piece player-one" data-id="p1-8"></div>
+                        </div>
+                        <div class="square light" data-row="1" data-col="7"><div class="square-coord">H7</div></div>
+
+                        <!-- ROW 2 (6) -->
+                        <div class="square light" data-row="2" data-col="0"><div class="square-coord">A6</div></div>
+                        <div class="square dark playable" data-row="2" data-col="1">
+                            <div class="square-coord">B6</div>
+                            <div class="piece player-one" data-id="p1-9"></div>
+                        </div>
+                        <div class="square light" data-row="2" data-col="2"><div class="square-coord">C6</div></div>
+                        <div class="square dark playable" data-row="2" data-col="3">
+                            <div class="square-coord">D6</div>
+                            <div class="piece player-one" data-id="p1-10"></div>
+                        </div>
+                        <div class="square light" data-row="2" data-col="4"><div class="square-coord">E6</div></div>
+                        <div class="square dark playable" data-row="2" data-col="5">
+                            <div class="square-coord">F6</div>
+                            <div class="piece player-one" data-id="p1-11"></div>
+                        </div>
+                        <div class="square light" data-row="2" data-col="6"><div class="square-coord">G6</div></div>
+                        <div class="square dark playable" data-row="2" data-col="7">
+                            <div class="square-coord">H6</div>
+                            <!-- Showcase Piece: Crimson KING (CSS Promoted styling activated!) -->
+                            <div class="piece player-one king" data-id="p1-12"></div>
+                        </div>
+
+                        <!-- ROW 3 (5) -->
+                        <div class="square dark playable" data-row="3" data-col="0"><div class="square-coord">A5</div></div>
+                        <div class="square light" data-row="3" data-col="1"><div class="square-coord">B5</div></div>
+                        <div class="square dark playable" data-row="3" data-col="2"><div class="square-coord">C5</div></div>
+                        <div class="square light" data-row="3" data-col="3"><div class="square-coord">D5</div></div>
+                        <div class="square dark playable" data-row="3" data-col="4"><div class="square-coord">E5</div></div>
+                        <div class="square light" data-row="3" data-col="5"><div class="square-coord">F5</div></div>
+                        <div class="square dark playable" data-row="3" data-col="6"><div class="square-coord">G5</div></div>
+                        <div class="square light" data-row="3" data-col="7"><div class="square-coord">H5</div></div>
+
+                        <!-- ROW 4 (4) -->
+                        <div class="square light" data-row="4" data-col="0"><div class="square-coord">A4</div></div>
+                        <!-- Showcase Target: Valid landing marker class '.valid-move' -->
+                        <div class="square dark playable valid-move" data-row="4" data-col="1"><div class="square-coord">B4</div></div>
+                        <div class="square light" data-row="4" data-col="2"><div class="square-coord">C4</div></div>
+                        <!-- Showcase Target: Valid landing marker class '.valid-move' -->
+                        <div class="square dark playable valid-move" data-row="4" data-col="3"><div class="square-coord">D4</div></div>
+                        <div class="square light" data-row="4" data-col="4"><div class="square-coord">E4</div></div>
+                        <div class="square dark playable" data-row="4" data-col="5"><div class="square-coord">F4</div></div>
+                        <div class="square light" data-row="4" data-col="6"><div class="square-coord">G4</div></div>
+                        <div class="square dark playable" data-row="4" data-col="7"><div class="square-coord">H4</div></div>
+
+                        <!-- ROW 5 (3) -->
+                        <div class="square dark playable" data-row="5" data-col="0">
+                            <div class="square-coord">A3</div>
+                            <!-- Showcase Piece: Cyan KING (CSS Promoted styling activated!) -->
+                            <div class="piece player-two king" data-id="p2-1"></div>
+                        </div>
+                        <div class="square light" data-row="5" data-col="1"><div class="square-coord">B3</div></div>
+                        <div class="square dark playable" data-row="5" data-col="2">
+                            <div class="square-coord">C3</div>
+                            <!-- Showcase Piece: Selected hover-elevation pulsing active state -->
+                            <div class="piece player-two selected" data-id="p2-2"></div>
+                        </div>
+                        <div class="square light" data-row="5" data-col="3"><div class="square-coord">D3</div></div>
+                        <div class="square dark playable" data-row="5" data-col="4">
+                            <div class="square-coord">E3</div>
+                            <div class="piece player-two" data-id="p2-3"></div>
+                        </div>
+                        <div class="square light" data-row="5" data-col="5"><div class="square-coord">F3</div></div>
+                        <div class="square dark playable" data-row="5" data-col="6">
+                            <div class="square-coord">G3</div>
+                            <div class="piece player-two" data-id="p2-4"></div>
+                        </div>
+                        <div class="square light" data-row="5" data-col="7"><div class="square-coord">H3</div></div>
+
+                        <!-- ROW 6 (2) -->
+                        <div class="square light" data-row="6" data-col="0"><div class="square-coord">A2</div></div>
+                        <div class="square dark playable" data-row="6" data-col="1">
+                            <div class="square-coord">B2</div>
+                            <div class="piece player-two" data-id="p2-5"></div>
+                        </div>
+                        <div class="square light" data-row="6" data-col="2"><div class="square-coord">C2</div></div>
+                        <div class="square dark playable" data-row="6" data-col="3">
+                            <div class="square-coord">D2</div>
+                            <div class="piece player-two" data-id="p2-6"></div>
+                        </div>
+                        <div class="square light" data-row="6" data-col="4"><div class="square-coord">E2</div></div>
+                        <div class="square dark playable" data-row="6" data-col="5">
+                            <div class="square-coord">F2</div>
+                            <div class="piece player-two" data-id="p2-7"></div>
+                        </div>
+                        <div class="square light" data-row="6" data-col="6"><div class="square-coord">G2</div></div>
+                        <div class="square dark playable" data-row="6" data-col="7">
+                            <div class="square-coord">H2</div>
+                            <div class="piece player-two" data-id="p2-8"></div>
+                        </div>
+
+                        <!-- ROW 7 (1) -->
+                        <div class="square dark playable" data-row="7" data-col="0">
+                            <div class="square-coord">A1</div>
+                            <div class="piece player-two" data-id="p2-9"></div>
+                        </div>
+                        <div class="square light" data-row="7" data-col="1"><div class="square-coord">B1</div></div>
+                        <div class="square dark playable" data-row="7" data-col="2">
+                            <div class="square-coord">C1</div>
+                            <div class="piece player-two" data-id="p2-10"></div>
+                        </div>
+                        <div class="square light" data-row="7" data-col="3"><div class="square-coord">D1</div></div>
+                        <div class="square dark playable" data-row="7" data-col="4">
+                            <div class="square-coord">E1</div>
+                            <div class="piece player-two" data-id="p2-11"></div>
+                        </div>
+                        <div class="square light" data-row="7" data-col="5"><div class="square-coord">F1</div></div>
+                        <div class="square dark playable" data-row="7" data-col="6">
+                            <div class="square-coord">G1</div>
+                            <div class="piece player-two" data-id="p2-12"></div>
+                        </div>
+                        <div class="square light" data-row="7" data-col="7"><div class="square-coord">H1</div></div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- RIGHT SIDEBAR: PLAYER 2 (CYBER CYAN) & MATCH DASHBOARD -->
+        <aside class="sidebar-panel">
+            <!-- Player 2 Info Card (Active Initially for demo) -->
+            <section class="player-card p2 active-turn">
+                <div class="turn-badge">Active Turn</div>
+                <div class="player-info-row">
+                    <div class="player-avatar">
+                        <!-- Futuristic Crown/Dragon/Gaming Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="player-name-wrapper">
+                        <div class="player-title">Player 2</div>
+                        <h2 class="player-name">Cyber Hydra</h2>
+                    </div>
+                </div>
+
+                <div class="player-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Pieces Left</div>
+                        <div class="stat-value" id="p2-pieces-left">12</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Time Remaining</div>
+                        <div class="stat-value" id="p2-timer">08:14</div>
+                    </div>
+                </div>
+
+                <!-- Captured Crimson Pieces Pile -->
+                <div class="captured-pieces-panel">
+                    <div class="captured-label">Captured (Crimson)</div>
+                    <div class="captured-row" id="p2-captured-box">
+                        <div class="captured-dot"></div>
+                        <!-- If empty: <span class="captured-empty">None captured yet</span> -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MATCH HISTORY / MOVE LOGGER & CONTROLS -->
+            <section class="game-stats-panel">
+                <div class="section-title">
+                    <span>Move Log</span>
+                    <span class="badge-info" id="move-count">3 Moves Played</span>
+                </div>
+
+                <div class="move-history-list" id="move-log-box">
+                    <!-- Move Log Items Pre-populated for beautiful demo context -->
+                    <div class="move-log-row p1-move">
+                        <span class="move-num">1.</span>
+                        <span class="move-player">CRIMSON</span>
+                        <span class="move-details">F3 ➔ G4</span>
+                        <span class="move-time">09:52</span>
+                    </div>
+                    <div class="move-log-row p2-move">
+                        <span class="move-num">2.</span>
+                        <span class="move-player">CYBER</span>
+                        <span class="move-details">C6 ➔ B5</span>
+                        <span class="move-time">09:34</span>
+                    </div>
+                    <div class="move-log-row p1-move">
+                        <span class="move-num">3.</span>
+                        <span class="move-player">CRIMSON</span>
+                        <span class="move-details">G4 ➔ H5</span>
+                        <span class="move-time">09:12</span>
+                    </div>
+                    <!-- Empty fallback: <div class="move-history-empty">Waiting for first move...</div> -->
+                </div>
+
+                <div class="action-buttons-group">
+                    <button class="btn-secondary" id="undoBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7v6h6"></path>
+                            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                        </svg>
+                        Undo
+                    </button>
+                    <button class="btn-primary" id="resetBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                        Restart
+                    </button>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <!-- RULES / GAME HELP MODAL (CSS TRIGGERABLE VIA #rules-modal) -->
+    <div class="modal-overlay" id="rules-modal">
+        <div class="modal-card">
+            <a href="#" class="modal-close-btn" aria-label="Close Rules">
+                <!-- Close cross icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </a>
+            <div class="modal-header">
+                <h3 class="modal-title">Eclipse Checkers Rules</h3>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <h4>Basic Movement</h4>
+                    <p>Pieces move diagonally forward 1 square onto available dark squares (playable slots).</p>
+                </div>
+                <div>
+                    <h4>Capturing (Jumping)</h4>
+                    <p>Jump diagonally over an opponent's adjacent piece into an empty dark cell immediately behind them to capture their checker. Capturing is mandatory if available!</p>
+                </div>
+                <div>
+                    <h4>Promotion (Kings)</h4>
+                    <p>Reaching the furthest rank promotes your checker to a <strong>King</strong>. Kings are marked with a golden crown and gain the ability to move and capture <strong>both diagonally backward and forward</strong>.</p>
+                </div>
+                <div>
+                    <h4>Victory Conditions</h4>
+                    <ul class="rules-list">
+                        <li>Capture all opponent checkers.</li>
+                        <li>Block all opponent checkers so no valid moves can be played.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
